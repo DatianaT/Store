@@ -1,0 +1,96 @@
+<%- include('partials/header', { title: 'Оформление заказа' }) %>
+
+<section class="section profile-section checkout-section">
+  <h1>Оформление заказа</h1>
+  <p class="auth-lead">Проверьте состав, укажите контакты и адрес доставки.</p>
+
+  <% if (!addresses || !addresses.length) { %>
+  <div class="form-error-banner checkout-warning">
+    <p>У вас нет сохранённых адресов. <a href="/profile">Добавьте адрес в профиле</a>, затем вернитесь к оформлению.</p>
+  </div>
+  <% } %>
+
+  <div class="checkout-cart-summary">
+    <h2 class="profile-subtitle">Состав заказа</h2>
+    <ul class="checkout-lines">
+      <% cartItems.forEach(function (item) { %>
+      <li>
+        <span><%= item.name %> × <%= item.quantity %></span>
+        <span><%= item.lineTotal.toFixed(2) %> ₽</span>
+      </li>
+      <% }); %>
+    </ul>
+    <p class="cart-total">Итого: <strong><%= total.toFixed(2) %></strong> ₽</p>
+    <p class="field-hint">Цены и позиции будут зафиксированы в заказе на момент подтверждения.</p>
+  </div>
+
+  <form method="post" action="/checkout" class="auth-form checkout-form" novalidate>
+    <input type="hidden" name="checkout_form_nonce" value="<%= checkoutFormNonce %>" />
+
+    <h2 class="profile-subtitle">Контакты</h2>
+    <p class="field-hint">Email из аккаунта: <strong><%= user.email %></strong></p>
+
+    <div class="form-field">
+      <label for="co-name">Имя получателя</label>
+      <input
+        type="text"
+        id="co-name"
+        name="contact_name"
+        value="<%= (form && form.contact_name) ? form.contact_name : '' %>"
+        maxlength="120"
+        class="<%= errors && errors.contact_name ? 'input-invalid' : '' %>"
+        <%= (!addresses || !addresses.length) ? 'disabled' : '' %>
+        required
+      />
+      <% if (errors && errors.contact_name) { %><p class="field-error" role="alert"><%= errors.contact_name.msg %></p><% } %>
+    </div>
+
+    <div class="form-field">
+      <label for="co-phone">Телефон</label>
+      <input
+        type="tel"
+        id="co-phone"
+        name="contact_phone"
+        value="<%= (form && form.contact_phone) ? form.contact_phone : '' %>"
+        maxlength="32"
+        class="<%= errors && errors.contact_phone ? 'input-invalid' : '' %>"
+        <%= (!addresses || !addresses.length) ? 'disabled' : '' %>
+        required
+      />
+      <% if (errors && errors.contact_phone) { %><p class="field-error" role="alert"><%= errors.contact_phone.msg %></p><% } %>
+    </div>
+
+    <h2 class="profile-subtitle">Адрес доставки</h2>
+    <% if (errors && errors.address_id) { %><p class="field-error form-error-banner" role="alert"><%= errors.address_id.msg %></p><% } %>
+
+    <% if (addresses && addresses.length) { %>
+    <ul class="checkout-address-list">
+      <% addresses.forEach(function (a) { %>
+      <li class="checkout-address-option">
+        <label>
+          <input
+            type="radio"
+            name="address_id"
+            value="<%= a.id %>"
+            <%= (form && String(form.address_id) === String(a.id)) ? 'checked' : (a.is_default && !(form && form.address_id) ? 'checked' : '') %>
+          />
+          <span>
+            <%= a.postal_code %>, <%= a.country %>, <%= a.city %><br />
+            <%= a.street %>, д. <%= a.house %><% if (a.apartment) { %>, кв./оф. <%= a.apartment %><% } %>
+            <% if (a.is_default) { %><span class="address-badge-inline">по умолчанию</span><% } %>
+          </span>
+        </label>
+      </li>
+      <% }); %>
+    </ul>
+    <% } %>
+
+    <button type="submit" class="btn-auth-submit" <%= (!addresses || !addresses.length) ? 'disabled' : '' %>>
+      Подтвердить и перейти к оплате
+    </button>
+  </form>
+
+  <p class="auth-switch"><a href="/cart">← Корзина</a> · <a href="/profile">Профиль</a></p>
+</section>
+
+<%- include('partials/footer') %>

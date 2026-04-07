@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <title><%= title || 'Магазин грибника' %></title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">К основному содержимому</a>
+    <div class="header-shell">
+      <div class="header-ticker" aria-hidden="true">
+        <div class="header-ticker-view">
+          <%# Один фрагмент в разметке; копии для бесшовной ленты добавляет header-ticker.js %>
+          <div class="header-ticker-track">
+            <span class="header-ticker-chunk">Снаряжение для леса · Тихая охота · Качество и удобство · Сбор грибов с комфортом · Доставка по России · </span>
+          </div>
+        </div>
+      </div>
+      <header class="header">
+        <div class="container header-inner">
+          <a href="/" class="logo logo-with-mark">
+            <img class="logo-mark" src="/images/logo.png" alt="" width="40" height="40" decoding="async" />
+            <span class="logo-text">Магазин грибника</span>
+          </a>
+
+          <nav class="nav-center" aria-label="Разделы магазина">
+            <a href="/catalog">Каталог</a>
+            <% if (currentUserId) { %>
+            <a href="/orders">Заказы</a>
+            <% } %>
+          </nav>
+
+          <div class="header-tools">
+            <a href="/catalog#catalog-search" class="header-icon-btn" title="Поиск" aria-label="Поиск в каталоге">
+              <svg class="header-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <path d="M20 20l-4.35-4.35" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a href="/cart" class="header-icon-btn" title="Корзина" aria-label="Корзина">
+              <svg class="header-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
+                <path d="M6 7h15l-1.5 9h-12z" />
+                <path d="M6 7V5a2 2 0 012-2h4a2 2 0 012 2v2" />
+                <path d="M9 21a1 1 0 100-2 1 1 0 000 2zm8 0a1 1 0 100-2 1 1 0 000 2z" />
+              </svg>
+            </a>
+            <% if (currentUserId) { %>
+            <a href="/profile" class="header-icon-btn" title="Профиль" aria-label="Профиль">
+              <svg class="header-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5.5 20.5v-.5a6.5 6.5 0 0113 0v.5" stroke-linecap="round" />
+              </svg>
+            </a>
+            <form method="post" action="/logout" class="header-logout-form">
+              <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>" />
+              <button type="submit" class="header-link-btn">Выйти</button>
+            </form>
+            <% } else { %>
+            <a href="/login" class="header-icon-btn" title="Войти" aria-label="Войти">
+              <svg class="header-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+                <circle cx="12" cy="8" r="3.5" />
+                <path d="M5.5 20.5v-.5a6.5 6.5 0 0113 0v.5" stroke-linecap="round" />
+              </svg>
+            </a>
+            <a href="/register" class="header-register-link">Регистрация</a>
+            <% } %>
+          </div>
+        </div>
+      </header>
+    </div>
+
+    <main id="main-content" class="container" tabindex="-1">
+      <% if (flash) { %>
+      <div
+        class="flash flash-<%= flash.type %>"
+        role="<%= flash.type === 'error' ? 'alert' : 'status' %>"
+        aria-live="<%= flash.type === 'error' ? 'assertive' : 'polite' %>"
+      ><%= flash.message %></div>
+      <% } %>

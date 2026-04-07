@@ -1,0 +1,100 @@
+<%- include('partials/header', { title: 'Профиль' }) %>
+
+<section class="section profile-section">
+  <h1>Профиль</h1>
+  <p class="auth-lead">Данные аккаунта и адреса доставки для оформления заказов.</p>
+
+  <div class="profile-user-card">
+    <h2 class="profile-subtitle">Аккаунт</h2>
+    <p class="profile-email"><strong>Email:</strong> <%= user.email %></p>
+  </div>
+
+  <div class="profile-addresses">
+    <h2 class="profile-subtitle">Адреса доставки</h2>
+
+    <% if (addresses && addresses.length) { %>
+    <ul class="address-list">
+      <% addresses.forEach(function (a) { %>
+      <li class="address-card">
+        <div class="address-card-body">
+          <% if (a.is_default) { %>
+          <span class="address-badge">По умолчанию</span>
+          <% } %>
+          <p class="address-line">
+            <%= a.postal_code %>, <%= a.country %>, <%= a.city %><br />
+            <%= a.street %>, д. <%= a.house %><% if (a.apartment) { %>, кв./оф. <%= a.apartment %><% } %>
+          </p>
+        </div>
+        <div class="address-card-actions">
+          <% if (!a.is_default) { %>
+          <form method="post" action="/profile/addresses/<%= a.id %>/default" class="inline-form">
+            <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>" />
+            <button type="submit" class="btn-link">Сделать основным</button>
+          </form>
+          <% } %>
+          <a href="/profile/addresses/<%= a.id %>/edit" class="btn-link">Изменить</a>
+          <form method="post" action="/profile/addresses/<%= a.id %>/delete" class="inline-form" onsubmit="return confirm('Удалить этот адрес?');">
+            <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>" />
+            <button type="submit" class="btn-link btn-link-danger">Удалить</button>
+          </form>
+        </div>
+      </li>
+      <% }); %>
+    </ul>
+    <% } else { %>
+    <p class="profile-empty">Пока нет сохранённых адресов. Добавьте первый ниже.</p>
+    <% } %>
+  </div>
+
+  <div class="profile-add-address">
+    <h2 class="profile-subtitle">Новый адрес</h2>
+    <form method="post" action="/profile/addresses" class="auth-form profile-address-form" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>" />
+
+      <div class="form-field">
+        <label for="addr-country">Страна</label>
+        <input type="text" id="addr-country" name="country" value="<%= (form && form.country) ? form.country : '' %>" class="<%= errors && errors.country ? 'input-invalid' : '' %>" maxlength="120" required />
+        <% if (errors && errors.country) { %><p class="field-error" role="alert"><%= errors.country.msg %></p><% } %>
+      </div>
+      <div class="form-field">
+        <label for="addr-city">Город</label>
+        <input type="text" id="addr-city" name="city" value="<%= (form && form.city) ? form.city : '' %>" class="<%= errors && errors.city ? 'input-invalid' : '' %>" maxlength="120" required />
+        <% if (errors && errors.city) { %><p class="field-error" role="alert"><%= errors.city.msg %></p><% } %>
+      </div>
+      <div class="form-field">
+        <label for="addr-street">Улица</label>
+        <input type="text" id="addr-street" name="street" value="<%= (form && form.street) ? form.street : '' %>" class="<%= errors && errors.street ? 'input-invalid' : '' %>" maxlength="200" required />
+        <% if (errors && errors.street) { %><p class="field-error" role="alert"><%= errors.street.msg %></p><% } %>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="addr-house">Дом</label>
+          <input type="text" id="addr-house" name="house" value="<%= (form && form.house) ? form.house : '' %>" class="<%= errors && errors.house ? 'input-invalid' : '' %>" maxlength="32" required />
+          <% if (errors && errors.house) { %><p class="field-error" role="alert"><%= errors.house.msg %></p><% } %>
+        </div>
+        <div class="form-field">
+          <label for="addr-apartment">Квартира / офис</label>
+          <input type="text" id="addr-apartment" name="apartment" value="<%= (form && form.apartment) ? form.apartment : '' %>" class="<%= errors && errors.apartment ? 'input-invalid' : '' %>" maxlength="32" />
+          <% if (errors && errors.apartment) { %><p class="field-error" role="alert"><%= errors.apartment.msg %></p><% } %>
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="addr-postal">Индекс</label>
+        <input type="text" id="addr-postal" name="postal_code" value="<%= (form && form.postal_code) ? form.postal_code : '' %>" class="<%= errors && errors.postal_code ? 'input-invalid' : '' %>" maxlength="20" required />
+        <% if (errors && errors.postal_code) { %><p class="field-error" role="alert"><%= errors.postal_code.msg %></p><% } %>
+      </div>
+      <div class="form-field form-field-checkbox">
+        <label>
+          <input type="checkbox" name="is_default" value="1" <%= (form && (form.is_default === '1' || form.is_default === 'on')) ? 'checked' : '' %> />
+          Сделать адресом по умолчанию
+        </label>
+      </div>
+
+      <button type="submit" class="btn-auth-submit">Сохранить адрес</button>
+    </form>
+  </div>
+
+  <p class="auth-switch"><a href="/catalog">← В каталог</a></p>
+</section>
+
+<%- include('partials/footer') %>

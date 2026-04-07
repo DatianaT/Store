@@ -1,0 +1,29 @@
+{
+  "name": "online-store-competition",
+  "version": "1.0.0",
+  "description": "Internet shop for competition: auth, catalog, cart, checkout with payment simulation and delivery addresses.",
+  "main": "src/server.js",
+  "scripts": {
+    "dev": "NODE_ENV=development nodemon src/server.js",
+    "dev:https": "NODE_ENV=development HTTPS_KEY_PATH=certs/localhost-key.pem HTTPS_CERT_PATH=certs/localhost-cert.pem nodemon src/server.js",
+    "gencerts": "mkdir -p certs && openssl req -x509 -newkey rsa:2048 -nodes -keyout certs/localhost-key.pem -out certs/localhost-cert.pem -days 825 -subj '/CN=localhost'",
+    "start": "NODE_ENV=production node src/server.js",
+    "migrate": "node src/migrate.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.5.0",
+    "cookie-parser": "^1.4.6",
+    "csurf": "^1.11.0",
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.2",
+    "express-session": "^1.18.1",
+    "express-validator": "^7.2.1",
+    "helmet": "^8.0.0",
+    "uuid": "^9.0.1"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.7"
+  }
+}

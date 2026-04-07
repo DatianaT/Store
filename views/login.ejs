@@ -1,0 +1,56 @@
+<%- include('partials/header', { title: 'Вход' }) %>
+
+<section class="section auth-section">
+  <h1>Вход</h1>
+  <p class="auth-lead">Введите email и пароль, указанные при регистрации.</p>
+
+  <form method="post" action="/login" class="auth-form auth-form-card" novalidate>
+    <% if (errors && errors._form) { %>
+    <p class="field-error form-error-banner" role="alert"><%= errors._form.msg %></p>
+    <% } %>
+
+    <div class="form-field">
+      <label for="login-email">Email</label>
+      <input
+        type="email"
+        id="login-email"
+        name="email"
+        value="<%= (form && form.email) ? form.email : '' %>"
+        autocomplete="username"
+        required
+        class="<%= errors && errors.email ? 'input-invalid' : '' %>"
+      />
+      <% if (errors && errors.email) { %>
+      <p class="field-error" role="alert"><%= errors.email.msg %></p>
+      <% } %>
+    </div>
+
+    <div class="form-field form-field--password">
+      <label for="login-password">Пароль</label>
+      <div class="password-input-wrap">
+        <input
+          type="password"
+          id="login-password"
+          name="password"
+          autocomplete="current-password"
+          required
+          class="password-input <%= errors && errors.password ? 'input-invalid' : '' %>"
+        />
+        <%- include('partials/password-toggle-btn') %>
+      </div>
+      <% if (errors && errors.password) { %>
+      <p class="field-error" role="alert"><%= errors.password.msg %></p>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn-auth-submit">Войти</button>
+  </form>
+
+  <p class="auth-switch">
+    <a href="/register">Регистрация</a>
+    ·
+    <a href="/password-reset">Забыли пароль?</a>
+  </p>
+</section>
+
+<%- include('partials/footer') %>

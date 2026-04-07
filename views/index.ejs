@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'Главная' }) %>
+
+<div class="home-hero-bleed">
+  <div class="home-hero">
+    <img
+      class="home-hero-image"
+      src="/images/catalog-hero.jpg"
+      alt=""
+      width="1600"
+      height="900"
+      decoding="async"
+      fetchpriority="high"
+    />
+    <div class="home-hero-overlay">
+      <div class="container home-hero-overlay-inner">
+        <p class="home-hero-kicker">Добро пожаловать</p>
+        <h1 class="home-hero-title">Магазин грибника</h1>
+        <p class="home-hero-lead">Снаряжение для леса, тихой охоты и комфортных походов за грибами</p>
+        <p class="home-hero-actions">
+          <a class="btn-home-catalog" href="/catalog">Смотреть каталог</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section class="section section--home-intro">
+  <div class="home-intro">
+    <h2 class="home-intro-heading">О магазине</h2>
+    <p class="home-intro-text">
+      Здесь собраны ножи, корзины, вёдра, дождевики, обувь и средства защиты — всё для безопасного и удобного сбора грибов.
+      Перейдите в каталог, чтобы выбрать товары и оформить заказ.
+    </p>
+    <nav class="home-intro-nav" aria-label="Разделы магазина">
+      <a class="home-intro-link" href="/catalog">Каталог</a>
+      <a class="home-intro-link" href="/cart">Корзина</a>
+      <% if (!currentUserId) { %>
+      <a class="home-intro-link" href="/login">Войти</a>
+      <% } else { %>
+      <a class="home-intro-link" href="/orders">Заказы</a>
+      <a class="home-intro-link" href="/profile">Профиль</a>
+      <% } %>
+    </nav>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

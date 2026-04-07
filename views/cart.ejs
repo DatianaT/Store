@@ -1,0 +1,53 @@
+<%- include('partials/header', { title: 'Корзина' }) %>
+
+<section class="section">
+  <h1>Корзина</h1>
+
+  <% if (!cartItems.length) { %>
+  <p>Корзина пока пуста. Перейдите в <a href="/catalog">каталог</a>.</p>
+  <% } else { %>
+  <div class="cart-list" id="cart-live">
+    <% cartItems.forEach((item) => { %>
+    <article
+      class="cart-item"
+      data-cart-line
+      data-product-id="<%= item.productId %>"
+      data-unit-price="<%= item.price %>"
+      data-max="<%= item.stock_qty %>"
+    >
+      <% if (item.image_path) { %>
+      <img class="cart-item-image" src="<%= item.image_path %>" alt="<%= item.name %>" />
+      <% } %>
+      <div class="cart-item-body">
+        <h2><a href="/products/<%= item.productId %>"><%= item.name %></a></h2>
+        <p class="cart-line-meta" data-line-meta>
+          <%= item.price.toFixed(2) %> ₽ × <%= item.quantity %>
+        </p>
+        <div class="cart-line-actions">
+          <div class="cart-line-stepper-wrap">
+            <%- include('partials/qty-stepper-cart', { max: item.stock_qty, value: item.quantity }) %>
+          </div>
+          <button type="button" class="btn-remove-line" data-cart-remove aria-label="Удалить товар из корзины">
+            Удалить
+          </button>
+        </div>
+      </div>
+      <p class="price cart-line-price">
+        <span data-line-total><%= item.lineTotal.toFixed(2) %></span> ₽
+      </p>
+    </article>
+    <% }); %>
+  </div>
+  <p class="cart-total">Итого: <strong data-cart-grand-total><%= total.toFixed(2) %></strong> ₽</p>
+  <div class="cart-checkout-actions">
+    <a class="btn-checkout" href="/checkout">Оформить заказ</a>
+    <% if (!currentUserId) { %>
+    <p class="field-hint">
+      Нужна авторизация, адрес в профиле и контакты. Если вы не вошли, откроется страница входа, затем оформление.
+    </p>
+    <% } %>
+  </div>
+  <% } %>
+</section>
+
+<%- include('partials/footer') %>

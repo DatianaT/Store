@@ -1,0 +1,24 @@
+<% 
+  var _max = typeof max !== 'undefined' ? Number(max) : 0;
+  var _init = typeof initialQty !== 'undefined' ? parseInt(String(initialQty), 10) : 0;
+  if (!Number.isFinite(_init) || _init < 0) _init = 0;
+  if (_init > _max) _init = _max;
+  var _pn = typeof productName !== 'undefined' && productName ? String(productName) : '';
+  var _minusLabel = _pn ? 'Уменьшить количество: ' + _pn : 'Уменьшить количество';
+  var _plusLabel = _pn ? 'Увеличить количество: ' + _pn : 'Увеличить количество';
+  var _lid = typeof labelId !== 'undefined' && labelId ? String(labelId) : '';
+%>
+<div class="qty-stepper" data-add-stepper data-max="<%= _max %>" role="group"<% if (_lid) { %> aria-labelledby="<%= _lid %>"<% } else if (_pn) { %> aria-label="Количество для «<%= _pn %>»"<% } %>>
+  <button type="button" class="qty-step-btn" data-qty-minus aria-label="<%= _minusLabel %>">
+    <svg class="qty-step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M5 11h14v2H5z"/>
+    </svg>
+  </button>
+  <span class="qty-step-display" data-qty-display aria-live="polite" aria-atomic="true"><%= _init > 0 ? _init : '—' %></span>
+  <button type="button" class="qty-step-btn" data-qty-plus aria-label="<%= _plusLabel %>">
+    <svg class="qty-step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+    </svg>
+  </button>
+  <input type="hidden" name="quantity" value="<%= _init > 0 ? _init : '' %>" data-qty-value autocomplete="off" />
+</div>

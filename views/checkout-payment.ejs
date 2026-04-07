@@ -1,0 +1,47 @@
+<%- include('partials/header', { title: 'Оплата заказа' }) %>
+
+<section class="section profile-section checkout-section">
+  <h1>Оплата (симуляция)</h1>
+  <p class="auth-lead">
+    Заказ <strong><%= order.order_number %></strong> · <%= orderStatusLabel %> · к оплате <strong><%= Number(order.total_amount).toFixed(2) %></strong> ₽
+  </p>
+
+  <div class="checkout-cart-summary">
+    <h2 class="profile-subtitle">Доставка</h2>
+    <% if (address) { %>
+    <p class="address-line">
+      <%= address.postal_code %>, <%= address.country %>, <%= address.city %><br />
+      <%= address.street %>, д. <%= address.house %><% if (address.apartment) { %>, кв./оф. <%= address.apartment %><% } %>
+    </p>
+    <% } %>
+    <p class="field-hint">Контакт: <%= order.contact_name %>, <%= order.contact_phone %></p>
+  </div>
+
+  <div class="checkout-cart-summary">
+    <h2 class="profile-subtitle">Позиции</h2>
+    <ul class="checkout-lines">
+      <% items.forEach(function (row) { %>
+      <li>
+        <span><%= row.name %> × <%= row.quantity %></span>
+        <span><%= Number(row.line_total).toFixed(2) %> ₽</span>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+
+  <p class="field-hint">
+    Карта в тестовом режиме: выберите успешную оплату или отказ. При отказе статус заказа станет «Ошибка оплаты», можно повторить попытку (US-12, AC-08).
+  </p>
+
+  <form method="post" action="/checkout/payment/<%= order.id %>" class="pay-simulate-forms">
+    <input type="hidden" name="pay_idempotency_key" value="<%= payIdempotencyKey %>" />
+    <div class="pay-buttons">
+      <button type="submit" name="simulate" value="success" class="btn-pay-success">Оплатить успешно</button>
+      <button type="submit" name="simulate" value="fail" class="btn-pay-fail">Симулировать отказ банка</button>
+    </div>
+  </form>
+
+  <p class="auth-switch"><a href="/orders/<%= order.id %>">Карточка заказа</a> · <a href="/orders">Все заказы</a></p>
+</section>
+
+<%- include('partials/footer') %>

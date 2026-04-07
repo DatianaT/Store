@@ -1,0 +1,55 @@
+<%- include('partials/header', { title: 'Редактирование адреса' }) %>
+
+<section class="section auth-section profile-edit-section">
+  <h1>Редактирование адреса</h1>
+  <p class="auth-lead">Аккаунт: <%= user.email %></p>
+
+  <form method="post" action="/profile/addresses/<%= address.id %>/update" class="auth-form" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>" />
+
+    <div class="form-field">
+      <label for="edit-country">Страна</label>
+      <input type="text" id="edit-country" name="country" value="<%= address.country %>" class="<%= errors && errors.country ? 'input-invalid' : '' %>" maxlength="120" required />
+      <% if (errors && errors.country) { %><p class="field-error" role="alert"><%= errors.country.msg %></p><% } %>
+    </div>
+    <div class="form-field">
+      <label for="edit-city">Город</label>
+      <input type="text" id="edit-city" name="city" value="<%= address.city %>" class="<%= errors && errors.city ? 'input-invalid' : '' %>" maxlength="120" required />
+      <% if (errors && errors.city) { %><p class="field-error" role="alert"><%= errors.city.msg %></p><% } %>
+    </div>
+    <div class="form-field">
+      <label for="edit-street">Улица</label>
+      <input type="text" id="edit-street" name="street" value="<%= address.street %>" class="<%= errors && errors.street ? 'input-invalid' : '' %>" maxlength="200" required />
+      <% if (errors && errors.street) { %><p class="field-error" role="alert"><%= errors.street.msg %></p><% } %>
+    </div>
+    <div class="form-row">
+      <div class="form-field">
+        <label for="edit-house">Дом</label>
+        <input type="text" id="edit-house" name="house" value="<%= address.house %>" class="<%= errors && errors.house ? 'input-invalid' : '' %>" maxlength="32" required />
+        <% if (errors && errors.house) { %><p class="field-error" role="alert"><%= errors.house.msg %></p><% } %>
+      </div>
+      <div class="form-field">
+        <label for="edit-apartment">Квартира / офис</label>
+        <input type="text" id="edit-apartment" name="apartment" value="<%= address.apartment || '' %>" class="<%= errors && errors.apartment ? 'input-invalid' : '' %>" maxlength="32" />
+        <% if (errors && errors.apartment) { %><p class="field-error" role="alert"><%= errors.apartment.msg %></p><% } %>
+      </div>
+    </div>
+    <div class="form-field">
+      <label for="edit-postal">Индекс</label>
+      <input type="text" id="edit-postal" name="postal_code" value="<%= address.postal_code %>" class="<%= errors && errors.postal_code ? 'input-invalid' : '' %>" maxlength="20" required />
+      <% if (errors && errors.postal_code) { %><p class="field-error" role="alert"><%= errors.postal_code.msg %></p><% } %>
+    </div>
+    <div class="form-field form-field-checkbox">
+      <label>
+        <input type="checkbox" name="is_default" value="1" <%= address.is_default ? 'checked' : '' %> />
+        Адрес по умолчанию
+      </label>
+    </div>
+
+    <button type="submit" class="btn-auth-submit">Сохранить изменения</button>
+  </form>
+
+  <p class="auth-switch"><a href="/profile">← Назад в профиль</a></p>
+</section>
+
+<%- include('partials/footer') %>

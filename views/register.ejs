@@ -1,0 +1,68 @@
+<%- include('partials/header', { title: 'Регистрация' }) %>
+
+<section class="section auth-section">
+  <h1>Регистрация</h1>
+  <p class="auth-lead">Создайте аккаунт, чтобы оформлять заказы и сохранять адреса доставки.</p>
+
+  <form method="post" action="/register" class="auth-form auth-form-card" novalidate>
+    <div class="form-field">
+      <label for="reg-email">Email</label>
+      <input
+        type="email"
+        id="reg-email"
+        name="email"
+        value="<%= (form && form.email) ? form.email : '' %>"
+        autocomplete="email"
+        required
+        class="<%= errors && errors.email ? 'input-invalid' : '' %>"
+      />
+      <% if (errors && errors.email) { %>
+      <p class="field-error" role="alert"><%= errors.email.msg %></p>
+      <% } %>
+    </div>
+
+    <div class="form-field form-field--password">
+      <label for="reg-password">Пароль</label>
+      <div class="password-input-wrap">
+        <input
+          type="password"
+          id="reg-password"
+          name="password"
+          autocomplete="new-password"
+          required
+          minlength="8"
+          class="password-input <%= errors && errors.password ? 'input-invalid' : '' %>"
+        />
+        <%- include('partials/password-toggle-btn') %>
+      </div>
+      <% if (errors && errors.password) { %>
+      <p class="field-error" role="alert"><%= errors.password.msg %></p>
+      <% } %>
+      <p class="field-hint">Не менее 8 символов, обязательно буква и цифра.</p>
+    </div>
+
+    <div class="form-field form-field--password">
+      <label for="reg-password-confirm">Повторите пароль</label>
+      <div class="password-input-wrap">
+        <input
+          type="password"
+          id="reg-password-confirm"
+          name="password_confirm"
+          autocomplete="new-password"
+          required
+          class="password-input <%= errors && errors.password_confirm ? 'input-invalid' : '' %>"
+        />
+        <%- include('partials/password-toggle-btn') %>
+      </div>
+      <% if (errors && errors.password_confirm) { %>
+      <p class="field-error" role="alert"><%= errors.password_confirm.msg %></p>
+      <% } %>
+    </div>
+
+    <button type="submit" class="btn-auth-submit">Зарегистрироваться</button>
+  </form>
+
+  <p class="auth-switch">Уже есть аккаунт? <a href="/login">Войти</a> · после регистрации вы сразу попадёте в профиль.</p>
+</section>
+
+<%- include('partials/footer') %>

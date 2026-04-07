@@ -1,0 +1,14 @@
+<div class="qty-stepper qty-stepper-cart" data-max="<%= typeof max !== 'undefined' ? max : 0 %>">
+  <button type="button" class="qty-step-btn" data-qty-minus aria-label="Уменьшить количество">
+    <svg class="qty-step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M5 11h14v2H5z"/>
+    </svg>
+  </button>
+  <span class="qty-step-display" data-qty-display><%= typeof value !== 'undefined' ? value : 0 %></span>
+  <button type="button" class="qty-step-btn" data-qty-plus aria-label="Увеличить количество">
+    <svg class="qty-step-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/>
+    </svg>
+  </button>
+  <input type="hidden" name="quantity" value="<%= typeof value !== 'undefined' ? value : 0 %>" data-qty-value autocomplete="off" />
+</div>

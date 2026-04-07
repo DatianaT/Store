@@ -1,0 +1,57 @@
+<%- include('partials/header', { title: 'Заказ ' + order.order_number }) %>
+
+<section class="section profile-section checkout-section">
+  <h1>Заказ <%= order.order_number %></h1>
+  <p class="auth-lead">
+    <span class="order-status-pill"><%= orderStatusLabel %></span>
+    · <%= order.created_at %>
+    · сумма <strong><%= Number(order.total_amount).toFixed(2) %></strong> ₽
+  </p>
+
+  <% if (canPay) { %>
+  <div class="form-error-banner checkout-warning pay-retry-banner">
+    <p>Заказ ожидает успешной оплаты. <a href="/checkout/payment/<%= order.id %>">Перейти к оплате</a></p>
+  </div>
+  <% } %>
+
+  <div class="checkout-cart-summary">
+    <h2 class="profile-subtitle">Состав</h2>
+    <ul class="checkout-lines">
+      <% items.forEach(function (row) { %>
+      <li>
+        <span><%= row.product_name_snapshot %> × <%= row.quantity %></span>
+        <span><%= Number(row.line_total).toFixed(2) %> ₽</span>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+
+  <div class="checkout-cart-summary">
+    <h2 class="profile-subtitle">Адрес и контакты</h2>
+    <% if (address) { %>
+    <p class="address-line">
+      <%= address.postal_code %>, <%= address.country %>, <%= address.city %><br />
+      <%= address.street %>, д. <%= address.house %><% if (address.apartment) { %>, кв./оф. <%= address.apartment %><% } %>
+    </p>
+    <% } %>
+    <p class="field-hint"><%= order.contact_name %> · <%= order.contact_phone %></p>
+  </div>
+
+  <% if (payments && payments.length) { %>
+  <div class="checkout-cart-summary">
+    <h2 class="profile-subtitle">Попытки оплаты</h2>
+    <ul class="payments-log">
+      <% payments.forEach(function (p) { %>
+      <li>
+        <code><%= p.transaction_ref %></code> — <%= p.status %><% if (p.error_code) { %> (<%= p.error_code %>)<% } %>
+        <span class="order-date"><%= p.created_at %></span>
+      </li>
+      <% }); %>
+    </ul>
+  </div>
+  <% } %>
+
+  <p class="auth-switch"><a href="/orders">← Все заказы</a> · <a href="/catalog">Каталог</a></p>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,65 @@
+<%- include('partials/header', { title: product.name }) %>
+
+<section class="section">
+  <article class="product-page<%= (productImages && productImages.length) ? '' : ' product-page--no-gallery' %>">
+    <% if (productImages && productImages.length) { %>
+    <div class="product-gallery" data-product-gallery>
+      <div class="product-gallery-main">
+        <% if (productImages.length > 1) { %>
+        <button type="button" class="product-gallery-nav product-gallery-prev" data-gallery-prev aria-label="Предыдущее фото">‹</button>
+        <% } %>
+        <div class="product-gallery-main-frame">
+          <img
+            class="product-gallery-main-img"
+            src="<%= productImages[0] %>"
+            alt="<%= product.name %>"
+            data-gallery-main
+          />
+        </div>
+        <% if (productImages.length > 1) { %>
+        <button type="button" class="product-gallery-nav product-gallery-next" data-gallery-next aria-label="Следующее фото">›</button>
+        <% } %>
+      </div>
+      <% if (productImages.length > 1) { %>
+      <div class="product-gallery-thumbs" role="tablist" aria-label="Фотографии товара">
+        <% productImages.forEach((src, i) => { %>
+        <button
+          type="button"
+          class="product-gallery-thumb<%= i === 0 ? ' is-active' : '' %>"
+          data-gallery-thumb
+          role="tab"
+          aria-selected="<%= i === 0 ? 'true' : 'false' %>"
+          aria-label="Фото <%= i + 1 %>"
+        >
+          <img src="<%= src %>" alt="" loading="lazy" />
+        </button>
+        <% }); %>
+      </div>
+      <% } %>
+    </div>
+    <% } %>
+    <div class="product-page-copy">
+      <h1><%= product.name %></h1>
+      <p class="sku">SKU: <%= product.sku %></p>
+      <p><%= product.description %></p>
+      <p class="price"><%= product.price.toFixed(2) %> ₽</p>
+      <% if (product.stock_qty > 0) { %>
+      <form method="post" action="/cart/add" class="add-to-cart-form" data-in-cart="<%= (typeof initialQty !== 'undefined' && initialQty > 0) ? '1' : '0' %>" aria-label="Добавить в корзину: <%= product.name %>">
+        <input type="hidden" name="productId" value="<%= product.id %>" />
+        <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>" />
+        <span class="qty-stepper-label" id="product-qty-label">Количество</span>
+        <%- include('partials/qty-stepper-add', { max: product.stock_qty, initialQty: typeof initialQty !== 'undefined' ? initialQty : 0, productName: product.name, labelId: 'product-qty-label' }) %>
+        <button type="submit" class="btn-cart-submit" data-qty-submit disabled aria-label="Добавить в корзину: <%= product.name %>">Добавить в корзину</button>
+      </form>
+      <% } else { %>
+      <p class="out-of-stock">Нет в наличии</p>
+      <% } %>
+    </div>
+  </article>
+</section>
+
+<% if (productImages && productImages.length > 1) { %>
+<script src="/product-gallery.js" defer></script>
+<% } %>
+
+<%- include('partials/footer') %>
