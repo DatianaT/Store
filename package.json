@@ -1,7 +1,7 @@
 {
   "name": "online-store-competition",
   "version": "1.0.0",
-  "description": "Internet shop for competition: auth, catalog, cart, checkout with payment simulation and delivery addresses.",
+  "description": "Интернет-магазин: регистрация, корзина, оформление и оплата, доставка.",
   "main": "src/server.js",
   "scripts": {
     "dev": "NODE_ENV=development nodemon src/server.js",

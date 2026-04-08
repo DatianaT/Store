@@ -17,7 +17,7 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('./db');
 
 const app = express();
-/** Иначе /catalog совпадает с маршрутом /catalog/ и вечный 301 → /catalog (Chrome: unable to handle / too many redirects) */
+/** Иначе /path и /path/ — разные маршруты; без редиректа со слэша часто даёт 404 */
 app.set('strict routing', true);
 
 const PORT = (() => {
@@ -110,7 +110,7 @@ function safeInternalPath(url, fallback = '/') {
   return url;
 }
 
-function safeShopReferrerPath(req, fallback = '/catalog') {
+function safeShopReferrerPath(req, fallback = '/') {
   const ref = req.get('Referer');
   if (!ref) return fallback;
   try {
@@ -562,7 +562,7 @@ function parseAddressDefault(body) {
 app.get('/profile/', (req, res) => res.redirect(301, '/profile'));
 app.get('/orders/', (req, res) => res.redirect(301, '/orders'));
 app.get('/checkout/', (req, res) => res.redirect(301, '/checkout'));
-app.get('/catalog/', (req, res) => res.redirect(301, '/catalog'));
+app.get('/catalog/', (req, res) => res.redirect(301, '/'));
 app.get('/cart/', (req, res) => res.redirect(301, '/cart'));
 
 app.get('/profile', requireAuth, (req, res) => {
@@ -1090,30 +1090,15 @@ app.post('/checkout/payment/:orderId(\\d+)', requireAuth, (req, res) => {
 });
 
 app.get('/', (req, res) => {
-  res.render('index');
+  const products = db
+    .prepare(
+      'SELECT id, name, description, price, is_active, stock_qty, image_path FROM products WHERE is_active = 1 ORDER BY id DESC'
+    )
+    .all();
+  res.render('index', { products, cartQtyByProductId: cartQtyByProductId(req) });
 });
 
-app.get('/catalog', (req, res) => {
-  const rawQ = typeof req.query.q === 'string' ? req.query.q.trim() : '';
-  const safeQ = rawQ.replace(/[%_]/g, '');
-  let products;
-  if (safeQ.length > 0) {
-    const like = `%${safeQ}%`;
-    products = db
-      .prepare(
-        `SELECT id, name, description, price, is_active, stock_qty, image_path FROM products
-         WHERE is_active = 1 AND (name LIKE ? OR description LIKE ?) ORDER BY id DESC`
-      )
-      .all(like, like);
-  } else {
-    products = db
-      .prepare(
-        'SELECT id, name, description, price, is_active, stock_qty, image_path FROM products WHERE is_active = 1 ORDER BY id DESC'
-      )
-      .all();
-  }
-  res.render('catalog', { products, searchQuery: rawQ, cartQtyByProductId: cartQtyByProductId(req) });
-});
+app.get('/catalog', (req, res) => res.redirect(301, '/'));
 
 app.get('/products/:id(\\d+)', (req, res) => {
   const product = db
@@ -1135,7 +1120,7 @@ app.post('/cart/add', (req, res) => {
   const productId = Number(req.body.productId);
   if (!Number.isInteger(productId) || productId <= 0) {
     setFlash(req, 'error', 'Некорректный товар.');
-    return res.redirect('/catalog');
+    return res.redirect('/');
   }
 
   const product = db
@@ -1144,12 +1129,12 @@ app.post('/cart/add', (req, res) => {
 
   if (!product || !product.is_active) {
     setFlash(req, 'error', 'Товар недоступен.');
-    return res.redirect('/catalog');
+    return res.redirect('/');
   }
 
   if (product.stock_qty < 1) {
     setFlash(req, 'error', 'Товар закончился.');
-    return res.redirect('/catalog');
+    return res.redirect('/');
   }
 
   const rawQty = String(req.body.quantity ?? '').trim();
@@ -1170,7 +1155,7 @@ app.post('/cart/add', (req, res) => {
         'Сначала выберите количество кнопками «+» / «−» (минимум 1 шт.).'
       );
     }
-    return res.redirect(safeShopReferrerPath(req, '/catalog'));
+    return res.redirect(safeShopReferrerPath(req, '/'));
   }
 
   const finalQty = Math.min(requested, product.stock_qty);

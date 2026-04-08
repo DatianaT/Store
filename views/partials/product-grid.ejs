@@ -1,0 +1,48 @@
+<%#
+  Ожидает: products — массив товаров.
+  res.locals: cartQtyByProductId, csrfToken
+  Опционально: gridLabel — aria-label для сетки
+%>
+<% var _gridLabel = typeof gridLabel !== 'undefined' ? gridLabel : 'Список товаров'; %>
+<div class="product-grid" role="list" aria-label="<%= _gridLabel %>">
+  <% products.forEach((p) => { %>
+  <article class="product-card" role="listitem" aria-labelledby="product-title-<%= p.id %>">
+    <% if (p.image_path) { %>
+    <a class="product-image-link" href="/products/<%= p.id %>" aria-label="Открыть страницу товара: <%= p.name %>">
+      <img class="product-image" src="<%= p.image_path %>" alt="" loading="lazy" decoding="async" />
+    </a>
+    <% } else { %>
+    <a class="product-image-link product-image-link--empty" href="/products/<%= p.id %>" aria-label="Открыть страницу товара: <%= p.name %>, изображение отсутствует">
+      <span class="product-image-placeholder">Нет фото</span>
+    </a>
+    <% } %>
+    <div class="product-card-body">
+      <h2 id="product-title-<%= p.id %>" class="product-card-title">
+        <a href="/products/<%= p.id %>"><%= p.name %></a>
+      </h2>
+      <% 
+        var desc = (p.description || '').replace(/\s+/g, ' ').trim();
+        var short = desc.length > 100 ? desc.slice(0, 100) + '…' : desc;
+      %>
+      <% if (short) { %><p class="product-card-desc" id="product-desc-<%= p.id %>"><%= short %></p><% } %>
+      <p class="price">
+        <span class="visually-hidden">Цена: </span>
+        <span class="price-value" aria-hidden="true"><%= p.price.toFixed(2) %> ₽</span>
+        <span class="visually-hidden"><%= p.price.toFixed(2) %> рублей</span>
+      </p>
+      <% if (p.stock_qty > 0) { %>
+      <% var inCart = (typeof cartQtyByProductId !== 'undefined' && cartQtyByProductId[p.id]) ? cartQtyByProductId[p.id] : 0; %>
+      <% var stepInit = Math.min(inCart, p.stock_qty); %>
+      <form method="post" action="/cart/add" class="add-to-cart-form" data-in-cart="<%= stepInit > 0 ? '1' : '0' %>" aria-label="Добавить в корзину: <%= p.name %>">
+        <input type="hidden" name="productId" value="<%= p.id %>" />
+        <input type="hidden" name="_csrf" value="<%= csrfToken || '' %>"/>
+        <%- include('qty-stepper-add', { max: p.stock_qty, initialQty: stepInit, productName: p.name }) %>
+        <button type="submit" class="btn-cart-submit" data-qty-submit disabled aria-label="Отправить в корзину: <%= p.name %>">В корзину</button>
+      </form>
+      <% } else { %>
+      <p class="out-of-stock" role="status">Нет в наличии</p>
+      <% } %>
+    </div>
+  </article>
+  <% }); %>
+</div>

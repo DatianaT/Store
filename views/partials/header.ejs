@@ -26,24 +26,18 @@
       <header class="header">
         <div class="container header-inner">
           <a href="/" class="logo logo-with-mark">
-            <img class="logo-mark" src="/images/logo.png" alt="" width="40" height="40" decoding="async" />
+            <img class="logo-mark" src="/images/logo.jpg" alt="" width="40" height="40" decoding="async" />
             <span class="logo-text">Магазин грибника</span>
           </a>
 
           <nav class="nav-center" aria-label="Разделы магазина">
-            <a href="/catalog">Каталог</a>
+            <a href="/#home-catalog-heading">Товары</a>
             <% if (currentUserId) { %>
             <a href="/orders">Заказы</a>
             <% } %>
           </nav>
 
           <div class="header-tools">
-            <a href="/catalog#catalog-search" class="header-icon-btn" title="Поиск" aria-label="Поиск в каталоге">
-              <svg class="header-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
-                <circle cx="11" cy="11" r="7" />
-                <path d="M20 20l-4.35-4.35" stroke-linecap="round" />
-              </svg>
-            </a>
             <a href="/cart" class="header-icon-btn" title="Корзина" aria-label="Корзина">
               <svg class="header-icon-svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true">
                 <path d="M6 7h15l-1.5 9h-12z" />

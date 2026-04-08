@@ -17,31 +17,41 @@
         <h1 class="home-hero-title">Магазин грибника</h1>
         <p class="home-hero-lead">Снаряжение для леса, тихой охоты и комфортных походов за грибами</p>
         <p class="home-hero-actions">
-          <a class="btn-home-catalog" href="/catalog">Смотреть каталог</a>
+          <a class="btn-home-catalog" href="/#home-catalog-heading">К товарам</a>
         </p>
       </div>
     </div>
   </div>
 </div>
 
-<section class="section section--home-intro">
-  <div class="home-intro">
-    <h2 class="home-intro-heading">О магазине</h2>
-    <p class="home-intro-text">
-      Здесь собраны ножи, корзины, вёдра, дождевики, обувь и средства защиты — всё для безопасного и удобного сбора грибов.
-      Перейдите в каталог, чтобы выбрать товары и оформить заказ.
-    </p>
-    <nav class="home-intro-nav" aria-label="Разделы магазина">
-      <a class="home-intro-link" href="/catalog">Каталог</a>
-      <a class="home-intro-link" href="/cart">Корзина</a>
-      <% if (!currentUserId) { %>
-      <a class="home-intro-link" href="/login">Войти</a>
-      <% } else { %>
-      <a class="home-intro-link" href="/orders">Заказы</a>
-      <a class="home-intro-link" href="/profile">Профиль</a>
-      <% } %>
-    </nav>
-  </div>
-</section>
+<div class="home-main-bleed">
+  <section class="section section--home-catalog" aria-labelledby="home-catalog-heading">
+    <h2 id="home-catalog-heading" class="home-catalog-heading">Товары</h2>
+    <% if (!products || !products.length) { %>
+    <p>Товаров пока нет.</p>
+    <% } else { %>
+    <%- include('partials/product-grid', { products, gridLabel: 'Товары на главной странице' }) %>
+    <% } %>
+  </section>
+</div>
+
+<div class="home-about-bleed">
+  <section class="section section--home-intro section--home-intro--footer" aria-labelledby="home-about-heading">
+    <div class="container home-hero-overlay-inner">
+      <div class="home-intro home-intro--align-hero">
+        <h2 id="home-about-heading" class="home-intro-heading">О магазине</h2>
+        <p class="home-intro-text">
+          Мы создали этот магазин для тех, кто любит тишину леса, свежий воздух и радость «тихой охоты». Здесь вы найдёте всё необходимое для комфортных и безопасных походов за грибами — от надёжных ножей и вместительных корзин до удобной обуви, дождевиков и средств защиты.
+        </p>
+        <p class="home-intro-text">
+          Каждый товар подобран с учётом практичности и удобства в условиях леса: чтобы вы могли сосредоточиться на поиске грибов, не отвлекаясь на мелочи. Независимо от того, отправляетесь ли вы на короткую прогулку или на целый день в лес, у нас есть всё, что сделает ваш поход приятным и безопасным.
+        </p>
+        <p class="home-intro-text home-intro-text--footer">
+          Откройте для себя удовольствие от сбора грибов с правильным снаряжением.
+        </p>
+      </div>
+    </div>
+  </section>
+</div>
 
 <%- include('partials/footer') %>

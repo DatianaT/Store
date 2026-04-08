@@ -9,7 +9,7 @@ WHERE sku = 'KNIFE-01';
 
 UPDATE products SET
   image_path = '/products/bucket-10l-1.jpg',
-  image_gallery = '["/products/bucket-10l-1.jpg","/products/bucket-10l-2.webp","/products/bucket-10l-3.webp"]'
+  image_gallery = '["/products/bucket-10l-1.jpg","/products/bucket-10l-2.webp","/products/bucket-10l-3.jpg"]'
 WHERE sku = 'BUCKET-10L';
 
 UPDATE products SET

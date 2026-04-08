@@ -1,28 +1,16 @@
-# Analytics Package - Online Store
+# Analytics — артефакты
 
-Этот пакет артефактов подготовлен для трека Analytics и покрывает:
+Документы в этой папке относятся к треку Analytics и описывают требования, сценарии и сопроводительные материалы.
 
-- user stories
-- критерии приемки
-- нефункциональные требования
-- UX flow
-- описание бизнес-процесса
-- IFML-like модель взаимодействия
-- модель данных
-- анализ узких мест и усиления конкурентоспособности
+| Файл | Содержание |
+|------|------------|
+| `user-stories.md` | пользовательские истории |
+| `acceptance-criteria.md` | критерии приёмки |
+| `ux-flow.md` | UX-поток |
+| `ifml.md` | модель взаимодействия (IFML-подобная) |
+| `api-contract-draft.md` | черновик контракта API |
+| `glossary.md` | глоссарий |
+| `presentation-outline.md` | план презентации |
+| `cart-quantity-enhancement.md` | доработка количества в корзине |
 
-## Структура
-
-- `user-stories.md`
-- `acceptance-criteria.md`
-- `nfr.md`
-- `ux-flow.md`
-- `business-process.md`
-- `ifml.md`
-- `data-model.md`
-- `risk-and-competitiveness.md`
-- `traceability-matrix.md`
-- `presentation-outline.md`
-- `glossary.md`
-- `api-contract-draft.md`
-- `cart-quantity-enhancement.md`
+Основной код приложения: каталог `src/`, шаблоны `views/`, статика `public/`, схема БД — `migrations/`. Развёртывание: `docs/deployment.md`.
